@@ -48,6 +48,22 @@ PC-Free là dự án mã nguồn mở cho phép truy cập Windows 10 qua trình
 3. Trong kho lưu trữ đã fork, chọn **Code** → **Codespaces** → **Create codespace on main**.
 4. Chờ Codespace cấu hình và khởi động xong, sau đó mở Terminal.
 
+### Tự động cấu hình và khởi chạy
+
+Trong Terminal của Codespace, chạy:
+
+```bash
+python3 setup-pc-free.py
+```
+
+Script sẽ kiểm tra dung lượng `/tmp`, cấu hình Docker dùng `/tmp/docker-data` nếu cần, tạo `windows10.yml` và `.env`, rồi khởi chạy Windows ở chế độ nền. Script yêu cầu quyền `sudo` khi cần sửa cấu hình Docker và sao lưu cấu hình cũ trước khi thay đổi.
+
+Nếu script báo cần khởi động lại Codespace, hãy chọn **Codespaces: Restart Codespace** trong Command Palette. Khi Terminal Bash mở lại, script sẽ tự chạy tiếp một lần. Nếu không tự chạy, hãy chạy lại `python3 setup-pc-free.py`. Khi được hỏi, nhập tên đăng nhập và mật khẩu Windows; mật khẩu được lưu trong `.env`, tệp này được đặt quyền riêng tư và thêm vào `.gitignore`.
+
+Sau khi khởi chạy, mở tab **Ports**, tìm cổng `8006` và mở địa chỉ được chuyển tiếp.
+
+Nếu muốn cấu hình thủ công, tiếp tục các bước bên dưới.
+
 ---
 
 ## Cấu hình Docker
@@ -58,7 +74,15 @@ PC-Free là dự án mã nguồn mở cho phép truy cập Windows 10 qua trình
 df -h
 ```
 
-Chọn phân vùng còn nhiều dung lượng trống nhất.
+Trong ví dụ dưới đây:
+
+```text
+/dev/sdb1        44G  2.8G   39G   7% /tmp
+overlay          32G   12G   19G  38% /
+/dev/root        29G   15G   14G  52% /vscode
+```
+
+Phân vùng `/dev/sdb1` được gắn tại `/tmp` và còn 39 GB, nên đây là vị trí phù hợp để lưu dữ liệu Docker. Hãy chọn phân vùng còn nhiều dung lượng trống nhất trong kết quả `df -h` của máy bạn. Không nhất thiết phải dùng chính xác `/dev/sdb1`; hãy dựa theo cột `Mounted on` (ví dụ `/tmp`) thay cho tên thiết bị.
 
 ### 2. Tạo thư mục dữ liệu Docker
 
@@ -97,9 +121,6 @@ Trong kết quả, `Docker Root Dir` phải hiển thị `/tmp/docker-data`.
 Tạo tệp `windows10.yml` trong thư mục gốc của Codespace:
 
 ```yaml
-# Trước khi chạy docker-compose up, thực thi:
-# bash check_github_follow.sh || exit 1
-# Nếu chưa theo dõi https://github.com/iahrung thì môi trường sẽ không khởi động.
 services:
   windows:
     image: dockurr/windows
@@ -137,7 +158,6 @@ Tạo tệp `.env` trong thư mục gốc:
 ```ini
 WINDOWS_USERNAME=TenDangNhapWindows
 WINDOWS_PASSWORD=MatKhauWindows
-GITHUB_USER=TenNguoiDungGitHub
 ```
 
 Không commit tệp `.env` lên GitHub. Thêm tệp này vào `.gitignore`:
