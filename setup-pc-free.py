@@ -122,7 +122,7 @@ def configure_docker_storage(after_restart=False):
             existing = subprocess.run(
                 ["sudo", "cat", str(DOCKER_CONFIG)],
                 check=True,
-                capture_output=True,
+                stdout=subprocess.PIPE,
                 text=True,
             ).stdout
         except subprocess.CalledProcessError as error:
