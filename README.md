@@ -2,13 +2,13 @@
 
 Run a complete Windows 10 environment in your browser using Docker and GitHub Codespaces. Free, fast, and no installation required.
 
-[![GitHub stars](https://img.shields.io/github/stars/jephersonRD/pc-free?style=social)](https://github.com/jephersonRD/pc-free/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/jephersonRD/pc-free?style=social)](https://github.com/jephersonRD/pc-free/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/iahrung/pc-free?style=social)](https://github.com/iahrung/pc-free/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/iahrung/pc-free?style=social)](https://github.com/iahrung/pc-free/network/members)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Windows 10](https://img.shields.io/badge/Windows-10-0078D6?style=flat&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
 
-**[🇪🇸 Español](#español)** • **[🚀 Quick Start](#quick-start-run-windows-10-in-5-minutes)** • **[📖 Documentation](#documentation)** • **[🐛 Report Bug](https://github.com/jephersonRD/pc-free/issues)**
+**[🇻🇳 Tiếng Việt](README.vi.md)** • **[🇪🇸 Español](#español)** • **[🚀 Quick Start](#quick-start-run-windows-10-in-5-minutes)** • **[📖 Documentation](#documentation)** • **[🐛 Report Bug](https://github.com/iahrung/pc-free/issues)**
 
 ![Windows 10 Desktop in Browser](./images/windows10-desktop.png)
 
@@ -131,7 +131,7 @@ Asegúrate de que `Docker Root Dir` sea `/tmp/docker-data`.
 ```yaml
 # Antes de ejecutar docker-compose up, ejecuta:
 # bash check_github_follow.sh || exit 1
-# Si no sigues a https://github.com/jephersonRD, el entorno no se iniciará.
+# Si no sigues a https://github.com/iahrung, el entorno no se iniciará.
 services:
   windows:
     image: dockurr/windows
@@ -438,7 +438,7 @@ ls -l /dev/kvm
 - [ ] Automated backup system
 - [ ] Performance optimization guide
 
-[Vote for features →](https://github.com/jephersonRD/pc-free/discussions)
+[Vote for features →](https://github.com/iahrung/pc-free/discussions)
 
 ---
 
@@ -466,19 +466,19 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ## Community & Support
 
-- 💬 [GitHub Discussions](https://github.com/jephersonRD/pc-free/discussions) - Ask questions
-- 🐛 [Issue Tracker](https://github.com/jephersonRD/pc-free/issues) - Report bugs
-- ⭐ [Star this repo](https://github.com/jephersonRD/pc-free) - Show support
-- 👤 Follow [@jephersonRD](https://github.com/jephersonRD) for updates
+- 💬 [GitHub Discussions](https://github.com/iahrung/pc-free/discussions) - Ask questions
+- 🐛 [Issue Tracker](https://github.com/iahrung/pc-free/issues) - Report bugs
+- ⭐ [Star this repo](https://github.com/iahrung/pc-free) - Show support
+- 👤 Follow [@iahrung](https://github.com/iahrung) for updates
 
 ---
 
 ## Documentation
 
-- 📖 [Full Documentation](https://github.com/jephersonRD/pc-free/wiki)
-- 🚀 [Advanced Setup Guide](https://github.com/jephersonRD/pc-free/wiki/Advanced-Setup)
-- 🔧 [Troubleshooting Guide](https://github.com/jephersonRD/pc-free/wiki/Troubleshooting)
-- 🎯 [Best Practices](https://github.com/jephersonRD/pc-free/wiki/Best-Practices)
+- 📖 [Full Documentation](https://github.com/iahrung/pc-free/wiki)
+- 🚀 [Advanced Setup Guide](https://github.com/iahrung/pc-free/wiki/Advanced-Setup)
+- 🔧 [Troubleshooting Guide](https://github.com/iahrung/pc-free/wiki/Troubleshooting)
+- 🎯 [Best Practices](https://github.com/iahrung/pc-free/wiki/Best-Practices)
 
 ---
 
@@ -494,7 +494,7 @@ Special thanks to:
 
 - [dockurr/windows](https://github.com/dockurr/windows) - Docker Windows image
 - [GitHub Codespaces](https://github.com/features/codespaces) - Cloud development environment
-- All our [amazing contributors](https://github.com/jephersonRD/pc-free/graphs/contributors)
+- All our [amazing contributors](https://github.com/iahrung/pc-free/graphs/contributors)
 
 ---
 
@@ -518,7 +518,7 @@ If PC-Free helped you, consider:
 3. Sigue la Guía Rápida arriba
 4. Accede al puerto 8006
 
-[Ver documentación completa →](https://github.com/jephersonRD/pc-free/wiki)
+[Ver documentación completa →](https://github.com/iahrung/pc-free/wiki)
 
 ---
 
